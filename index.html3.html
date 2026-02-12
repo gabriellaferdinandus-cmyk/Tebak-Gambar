@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tebak Gambar</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #f2f2f2; }
+        img { width: 200px; margin: 20px; }
+        input, button { padding: 10px; margin: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>🎯 Game Tebak Gambar</h2>
+
+<img id="gambar" src="https://via.placeholder.com/200?text=Kucing" alt="gambar">
+
+<br>
+
+<input type="text" id="jawaban" placeholder="Masukkan jawaban">
+<button onclick="cekJawaban()">Jawab</button>
+
+<p id="hasil"></p>
+
+<script>
+    const jawabanBenar = "kucing";
+
+    function cekJawaban() {
+        const jawabanUser = document.getElementById("jawaban").value.toLowerCase();
+        const hasil = document.getElementById("hasil");
+
+        if (jawabanUser === jawabanBenar) {
+            hasil.innerHTML = "✅ Benar!";
+            hasil.style.color = "green";
+        } else {
+            hasil.innerHTML = "❌ Salah! Coba lagi.";
+            hasil.style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>
